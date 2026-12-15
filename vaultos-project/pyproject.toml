@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dabao-sdk-tools"
+version = "0.1.0"
+description = "Command line tools for the Dabao SDK (Baochip-1x): UF2 signing, serial flashing and forbidden address auditing"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pyserial",
+    "pure25519",
+]
+
+[project.urls]
+Homepage = "https://github.com/ArmstrongSubero/dabao-sdk"
+
+[project.scripts]
+dabao-audit-addresses = "dabao_sdk_tools.audit_addresses:main"
+dabao-serial-flash = "dabao_sdk_tools.serial_flash:main"
+dabao-sign-and-uf2 = "dabao_sdk_tools.sign_and_uf2:main"
+dabao-board-vs-emu = "dabao_sdk_tools.board_vs_emu:main"
+
+[tool.setuptools]
+packages = [
+    "dabao_sdk_tools",
+    "dabao_sdk_tools.emu",
+]
+package-dir = {"dabao_sdk_tools" = "tools"}
+
+[tool.setuptools.package-data]
+"dabao_sdk_tools.emu" = ["*.sh", "fw/*"]

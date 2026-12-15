@@ -1,0 +1,30 @@
+# Build outputs
+build/
+verification/
+*.o
+*.elf
+*.bin
+*.uf2
+*.map
+*.exe
+*.dll
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local toolchains
+xpack-riscv-none-elf-gcc*/
+
+# Sensitive provisioning data
+*.vaultos-bundle.json
+.vaultos-tmp-*
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
